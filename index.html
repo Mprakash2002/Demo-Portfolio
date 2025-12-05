@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task 13 (Sundari Portfolio)</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    *{
+      padding: 0%;
+      margin: 0%;
+      box-sizing: border-box;
+      font-family: Poppins, sans-serif;
+    }
+    body{
+      width: 100%;
+    }
+    nav{
+      width: 100%;
+      height: 70px;
+      background-color: #FAFAFA;
+      display: flex;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    .name{
+      width: 17%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: end;
+    }
+    .name h1{
+      color: #1E9FAB;
+    }
+    .list{
+      width: 65%;
+      height: 100%;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .list ul{
+      display: flex;
+      gap: 80px; 
+      align-items: center;
+      padding-top: 10px;
+      color: #444444;
+    }
+    .resume{
+      width: 18%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .resume button{
+      padding: 10px 20px;
+      background-color: rgba(229, 205, 205, 0.638);
+      color: #444444;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+    .resume button:hover{
+      background-color: #00C9FF;
+      color: #FFFFFF;
+    }
+    main{
+      width: 100%;
+      height: 92vh;
+    }
+    main.hero{
+      width: 100%;
+      height: 92vh;
+      display: flex;
+      justify-content: space-between;
+      padding-left: 180px;
+      padding-top: 125px;
+      background: #FFFFFF;
+    }
+    .emma{
+      color: white;
+      background: #C0A631;
+      padding: 2px 10px;
+      border-radius: 5px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .hero-left h1{
+      padding-top: 30px;
+      font-size: 55px;
+      color: #444444;
+    }
+    .bigtext{
+      color: #1E9FAB;
+    }
+    .description{
+      padding-top: 30px;
+      font-size: 16px;
+      color: #555;
+      line-height: 1.6;
+    }
+    .buttons{
+      padding-top: 30px;
+      display: flex;
+      gap: 20px;
+    }
+    .hire{
+      padding: 15px 18px;
+      border: none;
+      background: rgba(102, 48, 201, 0.859);
+      color: white;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .hire:hover{
+      background: #285BD4;
+    }
+    .cv{
+      padding: 10px 20px;
+      background-color: rgba(229, 205, 205, 0.638);
+      color: #444444;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+    .cv:hover{
+      background-color: #00C9FF;
+      color: #FFFFFF;
+    }
+    .socials{
+      padding-top: 70px;
+      display: flex;
+      gap: 25px;
+    }
+    .icons{
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: -2px 2px 5px 2px rgba(0, 0, 0, 0.564);
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .icons:hover{
+      transform: translateY(-4px);
+      color: blue;
+    }
+    .hero-right{
+      padding-right: 150px;
+    }
+    .hero-right img{
+      width: 380px;
+      height: 380px;
+      background-image: url("Cat.jpg");
+      object-fit: cover;
+      border-radius: 50%;
+      border: 1px solid #fff;
+      animation: squeeze 2s ease-in-out infinite;
+    }
+    @keyframes squeeze{
+      0%{
+        transform: scale(1);
+      }
+      15%{
+        transform: scale(1.15);
+        box-shadow: 0 0 20px black;
+      }
+      30%{
+        transform: scale(1.05);
+      }
+      45%{
+         transform: scale(1.15);
+         box-shadow: 0 0 20px black;
+      }
+      60%{
+        transform: scale(1);
+      }
+      100%{
+        transform: scale(1);
+      }
+    }
+    .scroll{
+      width: 180px;
+      height: 45px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      border-radius: 30px;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.522);
+      color: #444444;
+      font-weight: 400;
+      cursor: pointer;
+      transition: 0.3s;
+      position: absolute;
+      bottom: 10px;
+      left: 675px;
+    }
+    .scroll:hover{
+      transform: translateY(-3px);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.18);
+      color: tomato;
+    }
+    section{
+      width: 100%;
+    }
+    .about{
+      width: 100%;
+      padding: 90px 120px;
+      background: #FFFFFF;
+    }
+    .about-title{
+      text-align: center;
+      font-size: 35px;
+      padding-bottom: 100px;
+      color: #444444;
+      font-weight: 600;
+    }
+    .box{
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 60px;
+    }
+    .introduction{
+      width: 50%;
+      background: #FFFFFF;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 8px 28px rgba(0,0,0,0.15);
+    }
+    .introduction h3{
+      font-size: 25px;
+      padding-bottom: 20px;
+      padding-left: 175px;
+      position: relative;
+      bottom: 10px;
+      color: #444444;
+    }
+    .introduction p{
+      color: #909090;
+      font-size: 15px;
+    }
+    .downloadcv{
+      padding: 12px 22px;
+      background: rgba(102, 48, 201, 0.859);
+      color: white;
+      position: relative;
+      top: 9px;
+      left: 390px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: 0.5s;
+    }
+    .downloadcv:hover{
+      background-color: #6E57E0;
+      transform: scale(1.1);
+    }
+    .skills{
+      width: 50%;
+    }
+    .skill-group{
+      padding-bottom: 30px;
+    }
+    .skill-group h3{
+      padding-bottom: 20px;
+      font-size: 20px;
+      font-weight: 600;
+    }
+    .skill-box{
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .skill-box span{
+      background: #6E57E0;
+      color: white;
+      padding: 6px 12px;
+      border-radius: 5px;
+      font-size: 15px;
+      font-weight: 500;
+    }
+    .projects{
+      width: 100%;
+      padding-top: 100px;
+      background: #FFFFFF;
+    }
+    .project-title{
+      text-align: center;
+      font-size: 33px;
+      padding-bottom: 60px;
+      color: #444444;
+      font-weight: 600;
+    }
+    .project-container{
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 30px;
+    }
+    .project-card{
+      width: 28%;
+      height: 250px;
+      background: white;
+      text-align: center;
+      padding: 35px 25px;
+      border-radius: 15px;
+      box-shadow: 0 8px 28px rgba(0,0,0,0.12);
+      overflow: hidden;
+      position: relative;
+      z-index: 1;
+    }
+    .project-card::after{
+      content: "";
+      width: 100%;
+      height: 100%;
+      background-color: #00C9FF;
+      border-radius: 15px;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      transition: all 0.5s;
+      z-index: -1;
+    }
+    .project-card:hover::after{
+      top: 0;
+    }
+   .project-card:hover{
+      color: #FFFFFF;
+    }
+    .project-card:hover h3{
+      color: #FFFFFF;
+    }
+    .project-card:hover p{
+      color: #FFFFFF;
+    }
+    .project-card:hover .project-icon{
+      color: #FFFFFF;
+    }
+    .project-icon{
+      font-size: 35px;
+      color: #0596ff;
+      padding-bottom: 40px;
+    }
+    .project-card h3{
+      padding-bottom: 40px;
+      font-size: 25px;
+      font-weight: 600;
+      color: #444444;
+    }
+    .project-card p{
+      color: #444444;
+      font-size: 15px;
+    }
+    .contact{
+      width: 100%;
+      padding-top: 190px;
+    }
+    .contact-title{
+      text-align: center;
+      font-size: 33px;
+      color: #444444;
+      font-weight: 600;
+    }
+    .sub-title{
+      text-align: center;
+      font-size: 17px;
+      color: #9090AD;
+      padding-top: 15px;
+      padding-bottom: 100px;
+    }
+    .contact-box{
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 50px;
+    }
+    .contact-left{
+      width: 50%;
+      position: relative;
+      top: -30px;
+      padding: 100px;
+      border-radius: 20px;
+      background-color: #00C9FF;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.377);
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+    }
+    .contact-left::after{
+      content: "";
+      width: 100%;
+      height: 100%;
+      border-radius: 20px;
+      background-color: white;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      transition: all 0.5s;
+      z-index: -1;
+    }
+    .contact-left:hover::after{
+      top: 0;
+    }
+    .contact-left h3, .contact-left i, .contact-left p{
+      color: #FAFAFA;
+      transition: 1s;
+    }
+    .contact-left:hover h3, .contact-left:hover i, .contact-left:hover p{
+      color: #444444;
+    }
+    .contact-left h3{
+      font-size: 25px;
+      padding-bottom: 30px;
+      color: white;
+    }
+    .contact-row{
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #FAFAFA;
+      font-size: 15px;
+    }
+    .contact-row i{
+      font-size: 18px;
+    }
+    .contact-right{
+      width: 50%;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+    .contact-right input{
+      width: 100%;
+      height: 45px;
+      border-radius: 10px;
+      border: 1px solid #444444;
+      padding-left: 20px;
+      font-size: 15px;
+    }
+    .contact-right textarea{
+      width: 100%;
+      height: 165px;
+      border-radius: 10px;
+      border: 1px solid #444444;
+      padding: 15px;
+      font-size: 15px;
+    }
+    .send{
+      width: 110px;
+      height: 55px;
+      background: #00C9FF;
+      color: #fff;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      transition: 0.5s;
+      font-weight: 600;
+    }
+    .send:hover{
+      background: tomato;
+    }
+    footer{
+      width: 100%;
+    }
+    .footer-title{
+      font-size: 30px;
+      color: black;
+      padding-left: 665px;
+      padding-top: 40px;
+      font-weight: bold;
+    }
+    .footer-links ul{
+      display: flex;
+      justify-content: center;
+      gap: 50px;
+      font-size: 17px;
+      color: black;
+      padding-top: 40px;
+    }
+    .footer-socials{
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      padding-top: 40px;
+      padding-bottom: 40px;
+    }
+    .footer-icons{
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: -2px 2px 5px 2px rgba(0,0,0,0.3);
+      cursor: pointer;
+      transition: 0.5s;
+    }
+    .footer-icons:hover{
+      transform: translateY(-4px);
+      color: blue;
+    }
+    .footer-bottom{
+      display: grid;
+      place-items: center;
+      color: black;
+      font-size: 14px;
+      padding-top: 50px;
+      padding-bottom: 100px;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="name">
+      <h1>Emmma</h1>
+    </div>
+    <div class="list">
+      <ul type="none">
+        <li>Home</li>
+        <li>About</li>
+        <li>Projects</li>
+        <li>Contact</li>
+      </ul>
+    </div>
+    <div class="resume">
+      <button>Download CV <i class="fa-solid fa-scroll" style="padding-left: 5px;"></i></button>
+    </div>
+  </nav>
+
+  <main class="hero">
+    <div class="hero-left">
+      <span class="emma">Emma Watson</span>
+        <h1>I'm <br><span class="bigtext">Mern Stack Developer</span></h1>
+        <p class="description">
+          Experienced frontend developer with a passion for creating<br> 
+          visually stunning and user-friendly websites.
+        </p>
+      <div class="buttons">
+        <button class="hire">Hire Me</button>
+        <button class="cv">Download CV <i class="fa-solid fa-scroll" style="padding-left: 5px;"></i></button>
+      </div>
+      <div class="socials">
+        <div class="icons"><i class="fa-brands fa-instagram"></i></div>
+        <div class="icons"><i class="fa-brands fa-linkedin"></i></div>
+        <div class="icons"><i class="fa-brands fa-facebook"></i></div>
+        <div class="icons"><i class="fa-brands fa-github"></i></div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <img src="Cat.jpg" alt="Profile Photo">
+    </div>
+    <div class="scroll">
+      <i class="fa-solid fa-computer-mouse">
+        <span style="font-size: 15x; padding-left: 10px;">
+          Scroll Down
+        </span>
+      </i>
+    </div>
+  </main>
+
+
+  <section class="about">
+    <h2 class="about-title">About Me</h2>
+    <div class="box">
+      <div class="introduction">
+        <h3>My Introduction</h3>
+        <p>
+          I am well-versed in HTML, CSS and JavaScript , and other cutting edge frameworks and libraries,
+          which allows me to implement interactive features. Additionally, I have experirence working with 
+          content management systems (CMS) like WordPress.
+        </p>
+        <button class="downloadcv">Download CV<i class="fa-solid fa-arrow-down"></i></button>
+      </div>
+      <div class="skills">
+        <div class="skill-group">
+          <h3>Frontend</h3>
+          <div class="skill-box">
+            <span>HTML</span>
+            <span>CSS</span>
+            <span>Bootstrap</span>
+            <span>JavaScript</span>
+            <span>Tailwind css</span>
+            <span>React</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3>Backend</h3>
+          <div class="skill-box">
+            <span>Java</span>
+            <span>Node js</span>
+            <span>Express js</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3>Database</h3>
+          <div class="skill-box">
+            <span>MongoDB</span>
+            <span>MySQL</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="projects">
+      <h2 class="project-title">Projects</h2>
+      <div class="project-container">
+        <div class="project-card">
+          <i class="fa-solid fa-briefcase project-icon"></i>
+          <h3>Completed</h3>
+          <p>15M Finished Projects</p>
+        </div>
+        <div class="project-card">
+           <i class="fa-solid fa-users project-icon"></i>
+           <h3>Clients</h3>
+           <p>30M Happy Clients</p>
+        </div>
+        <div class="project-card">
+           <i class="fa-solid fa-award project-icon"></i>
+           <h3>Experience</h3>
+           <p>80+ Years in the field</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact">
+      <h2 class="contact-title">Get in touch</h2>
+      <p class="sub-title">Do you have a project in your mind, contact me here</p>
+      <div class="contact-box">
+        <div class="contact-left">
+          <h3>Find Me<i class="fa-solid fa-turn-down"></i></h3>
+          <div class="contact-row">
+            <i class="fa-solid fa-envelope"></i>
+            <p>Email: emmawatson1990@gmail.com</p>
+          </div>
+          <div class="contact-row">
+            <i class="fa-solid fa-phone" style="padding-top: 20px;"></i>
+            <p style="padding-top: 20px;">Phone: +1 555 555 1990</p>
+          </div>
+        </div>
+        <div class="contact-right">
+          <input type="text" placeholder="Name">
+          <input type="email" placeholder="Email">
+          <textarea placeholder="Message"></textarea>
+          <button class="send">Send<i class="fa-solid fa-paper-plane" style="padding-left: 10px;"></i></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <h2 class="footer-title">Emma Watson</h2>
+    <div class="footer-links">
+      <ul type="none">
+        <li>Home</li>
+        <li>About</li>
+        <li>Projects</li>
+        <li>Contact</li>
+      </ul>
+    </div>
+    <div class="footer-socials">
+      <div class="footer-icons"><i class="fa-brands fa-instagram"></i></div>
+      <div class="footer-icons"><i class="fa-brands fa-linkedin"></i></div>
+      <div class="footer-icons"><i class="fa-brands fa-facebook"></i></div>
+      <div class="footer-icons"><i class="fa-brands fa-github"></i></div>
+    </div>
+    <p class="footer-bottom">© Emma Watson - All rights reserved</p>
+  </footer>
+
+</body>
+</html>
